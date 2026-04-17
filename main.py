@@ -4,7 +4,6 @@
 # RSI_4 LASALLE
 # MATIERE: SCRIPTING
 
-
 """
 ╔══════════════════════════════════════════════════════════╗
 ║     Port Scanner — Analyse réseau avec visualisation     ║
@@ -29,7 +28,7 @@ from utils   import (validate_ip, validate_cidr, resolve_host,
 from grapher import generate_all_graphs
 
 
-# Définition des couleurs: Couleurs ANSI 
+# Couleurs ANSI 
 class C:
     RESET  = "\033[0m"; BOLD = "\033[1m"
     GREEN  = "\033[92m"; RED  = "\033[91m"; YELLOW = "\033[93m"
@@ -43,7 +42,7 @@ DEFAULT_DELAY   = 0.05
 DEFAULT_OUTPUT  = "./scan_output"
 
 
-#  Affichage 
+# Affichage 
 def print_banner():
     print(c(C.CYAN, C.BOLD + """
 ╔══════════════════════════════════════════════════════════════╗
@@ -146,7 +145,7 @@ def print_host_report(report: HostReport, graphs: dict, output_dir: str):
     print("\n" + c(C.BOLD, "─" * 64) + "\n")
 
 
-#  Saisie interactive
+# Saisie interactive
 def prompt(label, default=""):
     hint = f" [{c(C.GRAY, default)}]" if default else ""
     try:
@@ -159,7 +158,7 @@ def prompt(label, default=""):
 def get_inputs():
     print(c(C.BOLD, "  Configuration du scan\n"))
 
-    #  Mode 
+    # ── Mode
     mode = prompt("Mode : (1) Hôte unique  (2) Réseau CIDR", "2")
 
     if mode == "1":
@@ -184,7 +183,7 @@ def get_inputs():
             print(c(C.RED, "  ✗ CIDR invalide. Ex: 192.168.1.0/24\n"))
         is_network = True
 
-    # Ports
+    # ── Ports
     while True:
         pi = prompt("Plage de ports", "1-1024")
         try:
@@ -192,7 +191,7 @@ def get_inputs():
         except ValueError as e:
             print(c(C.RED, f"  ✗ {e}\n"))
 
-    # Options
+    # ── Options
     while True:
         ts = prompt("Timeout par port (s)", str(DEFAULT_TIMEOUT))
         try:
