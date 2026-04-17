@@ -80,7 +80,7 @@ class NetworkReport:
         return results
 
 
-# ─── Fonctions de scan ────────────────────────────────────────────────────────
+# Fonctions de scan 
 
 def scan_port(ip: str, port: int, timeout: float = DEFAULT_TIMEOUT) -> PortResult:
     """Tentative de connexion TCP sur un port. Retourne un PortResult."""
