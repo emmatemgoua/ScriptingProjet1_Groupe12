@@ -12,8 +12,7 @@ from collections import Counter
 from utils import SEVERITY_COLOR, SEVERITY_SCORE
 
 
-# définition des Style global, qui seront 
-#utilisé dans l'ensemble du code
+# Style global 
 STYLE = {
     "bg":       "#1E1E2E",
     "bg2":      "#2A2A3E",
@@ -99,6 +98,7 @@ def plot_open_ports_per_ip(network_report, output_dir: str) -> str:
 
 
 # 2. Distribution des sévérités (donut chart)
+
 def plot_severity_distribution(network_report, output_dir: str) -> str:
     sev_counter = Counter()
     for ip, result in network_report.all_open_ports_flat():
@@ -205,9 +205,9 @@ def plot_vuln_score_per_ip(network_report, output_dir: str) -> str:
     return _save(fig, path)
 
 
-# 
+
 # 4. Top 15 ports les plus ouverts sur le réseau (bar chart vertical)
-# 
+
 def plot_top_open_ports(network_report, output_dir: str) -> str:
     import socket as _sock
     from utils import get_vulnerability
